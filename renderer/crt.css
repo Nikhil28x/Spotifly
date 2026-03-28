@@ -1,0 +1,304 @@
+/* === CRT Visual Effects === */
+
+:root {
+  --phosphor-green: #00ff41;
+  --phosphor-amber: #ff8c00;
+  --phosphor-white: #e8e8e8;
+  --bg-black: #080808;
+  --dim-green: #004d14;
+  --glow-green: rgba(0, 255, 65, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'VT323', 'Share Tech Mono', 'Courier New', monospace;
+  color: var(--phosphor-green);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+input, button {
+  -webkit-app-region: no-drag;
+}
+
+/* === Auth Screen === */
+
+.hidden {
+  display: none !important;
+}
+
+#auth-screen {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 8, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.auth-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.auth-box h2 {
+  font-size: 28px;
+  letter-spacing: 0.15em;
+  color: var(--phosphor-green);
+  text-shadow: 0 0 10px var(--glow-green), 0 0 20px var(--glow-green);
+  margin-bottom: 8px;
+}
+
+.auth-box p {
+  font-size: 14px;
+  color: var(--dim-green);
+  margin-bottom: 12px;
+}
+
+.auth-box input {
+  background: rgba(0, 255, 65, 0.05);
+  border: 1px solid var(--dim-green);
+  color: var(--phosphor-green);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+  width: 260px;
+  outline: none;
+  text-align: center;
+}
+
+.auth-box input:focus {
+  border-color: var(--phosphor-green);
+  box-shadow: 0 0 8px var(--glow-green);
+}
+
+.auth-box button {
+  display: block;
+  margin: 12px auto 0;
+  background: var(--phosphor-green);
+  color: var(--bg-black);
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 6px 24px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+}
+
+.auth-box button:hover {
+  background: var(--phosphor-white);
+}
+
+.auth-hint {
+  font-size: 11px;
+  color: var(--dim-green);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.hint-link {
+  color: var(--phosphor-green);
+  text-decoration: underline;
+}
+
+.auth-hint code {
+  color: var(--phosphor-amber);
+  font-size: 10px;
+}
+
+/* === Main App === */
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#visualizer-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* === Track Info === */
+
+#track-info {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 10;
+  opacity: 0.85;
+}
+
+#track-name {
+  display: block;
+  font-size: 13px;
+  color: var(--phosphor-green);
+  text-shadow: 0 0 6px var(--glow-green);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+#track-artist {
+  display: block;
+  font-size: 11px;
+  color: var(--dim-green);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* === Lyrics === */
+
+#lyrics-container {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 10;
+  text-align: center;
+}
+
+.lyric-line {
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.4em;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.lyric-line.active {
+  color: var(--phosphor-white);
+  text-shadow: 0 0 8px var(--glow-green), 0 0 16px var(--glow-green);
+}
+
+.lyric-line.dim {
+  color: var(--dim-green);
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+/* Word-level highlight */
+.lyric-word {
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.lyric-word.highlight {
+  color: var(--phosphor-green);
+  text-shadow: 0 0 10px var(--glow-green), 0 0 20px var(--glow-green);
+}
+
+/* === Idle Message === */
+
+#idle-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  color: var(--dim-green);
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 10px rgba(0, 77, 20, 0.5);
+  animation: idle-blink 2s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes idle-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* === CRT Scanlines === */
+
+#scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* === Vignette === */
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 51;
+}
+
+/* === Noise / Grain === */
+
+#noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 52;
+  opacity: 0.04;
+  animation: grain 0.3s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% { background-position: 0 0; }
+  25% { background-position: -20px 20px; }
+  50% { background-position: 20px -20px; }
+  75% { background-position: -20px -20px; }
+  100% { background-position: 20px 20px; }
+}
+
+/* === Chromatic Aberration on text === */
+
+.lyric-line.active {
+  animation: chromatic 4s ease-in-out infinite alternate;
+}
+
+@keyframes chromatic {
+  0% { text-shadow: 0 0 8px var(--glow-green), 0 0 16px var(--glow-green); }
+  50% { text-shadow: -1px 0 rgba(255, 0, 0, 0.3), 1px 0 rgba(0, 100, 255, 0.3), 0 0 8px var(--glow-green); }
+  100% { text-shadow: 0 0 8px var(--glow-green), 0 0 16px var(--glow-green); }
+}
+
+/* === Glitch flicker === */
+
+@keyframes glitch-flicker {
+  0%, 96% { opacity: 1; }
+  97% { opacity: 0.6; }
+  98% { opacity: 1; }
+  99% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+body {
+  animation: glitch-flicker 3s linear infinite;
+}

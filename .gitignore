@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Electron build output
+dist/
+out/
+
+# electron-store data
+*.json
+!package.json
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local

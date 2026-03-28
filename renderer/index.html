@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotifly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="crt.css">
+</head>
+<body>
+  <!-- Auth overlay -->
+  <div id="auth-screen" class="hidden">
+    <div class="auth-box">
+      <h2>SPOTIFLY</h2>
+      <p>Enter your Spotify Client ID</p>
+      <input type="text" id="client-id-input" placeholder="paste client_id here" spellcheck="false" />
+      <button id="auth-btn">AUTHENTICATE</button>
+      <p class="auth-hint">Create an app at <span class="hint-link">developer.spotify.com</span><br>
+        Set redirect URI to <code>http://127.0.0.1:8888/callback</code></p>
+    </div>
+  </div>
+
+  <!-- Main visualizer -->
+  <div id="app">
+    <canvas id="visualizer-canvas"></canvas>
+    <div id="track-info">
+      <span id="track-name"></span>
+      <span id="track-artist"></span>
+    </div>
+    <div id="lyrics-container">
+      <div id="lyrics-prev" class="lyric-line dim"></div>
+      <div id="lyrics-current" class="lyric-line active"></div>
+      <div id="lyrics-next" class="lyric-line dim"></div>
+    </div>
+    <div id="idle-message" class="hidden">NO SIGNAL</div>
+  </div>
+
+  <!-- CRT overlays -->
+  <div id="scanlines"></div>
+  <div id="vignette"></div>
+  <div id="noise"></div>
+
+  <script src="spotify.js"></script>
+  <script src="lyrics.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
